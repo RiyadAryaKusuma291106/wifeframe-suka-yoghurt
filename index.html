@@ -1,0 +1,67 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wireframe Stok Suka Yoghurt</title>
+<meta name="claude:search" content="Wireframe stok Suka Yoghurt yang bisa diklik: dashboard persediaan, form pencatatan stok, dan laporan stok dan penjualan. Tampilan hitam-putih sederhana dengan data contoh, untuk uji coba pengguna.">
+<style>
+:root{--bg:#fff;--fg:#111;--mute:#ddd;--line:#333;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161616;--fg:#eee;--mute:#3a3a3a;--line:#bbb;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#161616;--fg:#eee;--mute:#3a3a3a;--line:#bbb;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px system-ui,sans-serif;padding:10px}
+.app{max-width:860px;margin:auto;border:1.5px solid var(--line)}
+header{display:flex;justify-content:space-between;padding:12px;border-bottom:1.5px solid var(--line)}
+.body{display:flex}nav{width:140px;border-right:1.5px solid var(--line);padding:8px;flex:none}
+nav button{display:block;width:100%;text-align:left;border:0}
+main{flex:1;padding:14px;min-width:0}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px}
+button,input,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:9px;min-height:40px}
+button{cursor:pointer}button.on,.utama{background:var(--mute);font-weight:700}
+label{display:block;font-weight:600;margin:10px 0 4px}label+input,label+select{width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.card{border:1px solid var(--line);padding:10px;flex:1}
+.card b{display:block;font-size:20px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}
+th,td{border:1px solid var(--line);padding:7px;text-align:left}th{background:var(--mute)}
+#msg{margin-top:10px;font-weight:700}
+@media(max-width:600px){.body{display:block}nav{width:auto;border-right:0;border-bottom:1.5px solid var(--line);display:flex;gap:4px}nav button{text-align:center}}
+</style></head><body>
+<div class="app"><header><b>Suka Yoghurt</b><span>Staf Toko (contoh)</span></header>
+<div class="body"><nav><button data-p="0">Persediaan</button><button data-p="1">Catat Stok</button><button data-p="2">Laporan</button></nav>
+<main>
+<section><h2>Dashboard Persediaan</h2>
+<div class="row"><div class="card">Total produk<b id="tot"></b></div><div class="card">Stok menipis<b id="low"></b></div></div>
+<div class="row"><input id="q" placeholder="Cari nama / kode produk…" style="flex:1"><button class="utama" id="cari">Cari</button></div>
+<div class="scroll"><table><thead><tr><th>Kode</th><th>Nama produk</th><th>Harga</th><th>Stok</th><th>Status</th></tr></thead><tbody id="stok"></tbody></table></div>
+<div class="row" style="justify-content:flex-end"><button class="utama" data-p="1">+ Catat Pergerakan</button></div></section>
+<section><h2>Form Pencatatan Stok</h2>
+<label>Produk *</label><select id="prod"></select>
+<label>Jenis pergerakan *</label><select id="jenis"><option value="">— pilih —</option><option>Masuk</option><option>Keluar</option><option>Rusak/dibuang</option><option>Penyesuaian</option></select>
+<label>Jumlah *</label><input id="jml" type="number" inputmode="numeric">
+<label>Tanggal dan waktu *</label><input id="waktu" type="datetime-local">
+<label>Keterangan</label><input id="ket" maxlength="255">
+<p>Petugas: Staf Toko (otomatis dari akun)</p>
+<div class="row"><button class="utama" id="simpan">Simpan</button><button id="batal">Batal</button><button data-p="0">Kembali</button></div>
+<div id="msg" role="status"></div></section>
+<section><h2>Laporan Stok dan Penjualan</h2>
+<div class="row">Periode: <input type="date" id="d1" value="2026-12-01"> s.d. <input type="date" id="d2" value="2026-12-25"><button class="utama" id="terap">Terapkan</button></div>
+<div id="m3" role="status"></div>
+<div class="card">Ringkasan penjualan<b>Rp472.500</b></div>
+<h3>Produk terlaris</h3><div class="scroll"><table><tr><th>No</th><th>Nama produk</th><th>Jumlah terjual</th></tr><tr><td>1</td><td>Yoghurt Botol 250 ml</td><td>60</td></tr><tr><td>2</td><td>Yoghurt Cup 170 ml</td><td>45</td></tr></table></div>
+<h3>Selisih stok</h3><div class="scroll"><table><tr><th>Nama produk</th><th>Stok sistem</th><th>Stok fisik</th><th>Selisih</th></tr><tr><td>Yoghurt Botol 250 ml</td><td>40</td><td>38</td><td>-2</td></tr><tr><td>Yoghurt Botol 1000 ml</td><td>25</td><td>25</td><td>0</td></tr></table></div>
+<div class="row" style="justify-content:flex-end"><button class="utama" id="ekspor">Ekspor laporan</button></div></section>
+</main></div></div>
+<script>
+const P=[["YG-001", "Yoghurt Botol 250 ml", 40, 6000], ["YG-002", "Yoghurt Botol 1000 ml", 25, 17000], ["YG-003", "Yoghurt Curah 1000 ml", 18, 14000], ["YG-004", "Yoghurt Stik isi 10", 30, 8000], ["YG-005", "Yoghurt Stik isi 20", 22, 16000], ["YG-006", "Yoghurt Cup 170 ml", 60, 2500], ["YG-007", "Yoghurt Buah", 8, 8500], ["SP-001", "Susu Pasteurisasi Botol 250 ml", 35, 6000], ["SP-002", "Susu Pasteurisasi Botol 1 Liter", 20, 16000], ["SP-003", "Susu Pasteurisasi Curah 1 Liter", 15, 13000], ["SP-004", "Susu Pasteurisasi Stik isi 10", 24, 8000], ["SP-005", "Susu Pasteurisasi Stik isi 20", 12, 16000], ["SP-006", "Susu Cup 170 ml", 45, 2500], ["SP-007", "Susu Murni", 9, 10000], ["DS-001", "Salad Buah Yoghurt", 14, 15000], ["DS-002", "Dessert Box", 6, 45000], ["DS-003", "Dessert Brownis", 11, 18000], ["DS-004", "Caramel Susu", 28, 10000], ["DS-005", "Bola-Bola Susu", 16, 15000]],MIN=10,$=i=>document.getElementById(i);
+function go(n){document.querySelectorAll('section').forEach((s,i)=>s.hidden=i!=n);document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i==n));$('msg').textContent=''}
+function draw(){const q=$('q').value.toLowerCase(),r=P.filter(p=>(p[0]+p[1]).toLowerCase().includes(q));
+$('stok').innerHTML=r.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td><td>Rp${p[3].toLocaleString('id-ID')}</td><td>${p[2]}</td><td>${p[2]<=MIN?'Stok menipis':'Tersedia'}</td></tr>`).join('')||'<tr><td colspan="5">Produk tidak ditemukan</td></tr>';
+$('tot').textContent=P.length+' produk';$('low').textContent=P.filter(p=>p[2]<=MIN).length+' produk'}
+function reset(){['prod','jenis','jml','ket'].forEach(i=>$(i).value='');$('waktu').value='2026-12-25T09:30';$('msg').textContent=''}
+$('prod').innerHTML='<option value="">— pilih —</option>'+P.map((p,i)=>`<option value="${i}">${p[1]}</option>`).join('');
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
+$('cari').onclick=$('q').oninput=draw;$('batal').onclick=reset;
+$('simpan').onclick=()=>{const i=$('prod').value,j=$('jenis').value,n=Number($('jml').value),m=t=>$('msg').textContent=t;
+if(i===''||!j||!$('waktu').value)return m('Lengkapi isian bertanda *.');
+if(!Number.isInteger(n)||n<1)return m('Jumlah harus lebih dari 0.');
+const minus=j=='Keluar'||j=='Rusak/dibuang';if(minus&&n>P[i][2])return m('Stok tidak mencukupi.');
+P[i][2]+=minus?-n:n;draw();const t=`Data stok berhasil disimpan. Stok ${P[i][1]} sekarang ${P[i][2]}.`;reset();m(t)};
+$('terap').onclick=()=>$('m3').textContent=$('d1').value>$('d2').value?'Tanggal awal tidak boleh melewati tanggal akhir.':'Periode diterapkan (data contoh).';
+$('ekspor').onclick=()=>$('m3').textContent='File laporan berhasil disiapkan (simulasi).';
+reset();draw();go(0);
+</script></body></html>
